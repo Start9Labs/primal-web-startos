@@ -24,6 +24,12 @@ RUN sed -i "s#from '@stripe/stripe-js'#from '@stripe/stripe-js/pure'#g" \
 # Vite loads .env in every build mode; this is the flag the gate above reads.
 RUN printf '\nPRIMAL_ENABLE_STRIPE=false\n' >> .env
 
+COPY patches/primal-passkey-origin.patch /tmp/primal-passkey-origin.patch
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends patch \
+ && rm -rf /var/lib/apt/lists/* \
+ && patch --batch --forward --fuzz=0 -p1 < /tmp/primal-passkey-origin.patch
+
 RUN npm ci --no-audit --no-fund
 RUN npm run build
 # Upstream's vite config emits sourcemaps and a Vite build manifest; neither is

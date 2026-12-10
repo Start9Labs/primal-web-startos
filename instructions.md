@@ -24,6 +24,8 @@ That's it — Primal handles the rest the same way as primal.net.
 
 ## Using Primal
 
-Day-to-day use is identical to the hosted Primal app at primal.net, since this is the same single-page app. Browse feeds, post notes, message contacts, and use Primal's advanced search exactly as upstream documents.
+Browse feeds, post notes, message contacts, and use Primal's advanced search as upstream documents.
+
+If another app opens Primal's consent page at your StartOS address, choose **Continue with Nostr**. Primal passkeys belong to the hosted domain.
 
 Because all state is browser-side, switching browsers or clearing site data signs you out — keep your `nsec` (or NIP-07 extension) backed up the same way you would for any Nostr client.
