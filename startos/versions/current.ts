@@ -1,58 +1,48 @@
 import { VersionInfo, IMPOSSIBLE } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '3.0.122:1',
+  version: '3.0.133:0',
   releaseNotes: {
-    en_US: `Updated Primal to 3.0.122.
+    en_US: `Updated Primal to 3.0.133.
 
-- Notes and replies are now published optimistically, so they show up right away while the relays confirm them.
-- Reworked zap handling, reply counting and the event queue.
-- Fixes for notification clicks, short-note display, Markdown image rendering, broken images and reloading in incognito mode.
-- Updated the DOMPurify sanitizer.
+- Links and embeds in notes, messages, profiles and live chats now open only web addresses, and zap messages are cleaned up before they are shown.
+- A malformed event no longer breaks the feed.
+- Fixed zaps falling back incorrectly.
+- New About, Terms and Privacy pages, a sign-in page for apps that log in with a Primal account, and refreshed logos and icons.
 
-Upstream cuts no release notes; the full commit list is at https://github.com/PrimalHQ/primal-web-app/compare/415952ea...c96ee211
+Upstream cuts no release notes; the full commit list is at https://github.com/PrimalHQ/primal-web-app/compare/c96ee211...76562cb7`,
+    es_ES: `Primal actualizado a 3.0.133.
 
-StartOS package improvements.`,
-    es_ES: `Primal actualizado a 3.0.122.
+- Los enlaces e incrustaciones en notas, mensajes, perfiles y chats en vivo ahora solo abren direcciones web, y los mensajes de los zaps se depuran antes de mostrarse.
+- Un evento mal formado ya no rompe el feed.
+- Se corrigió el comportamiento de respaldo incorrecto de los zaps.
+- Nuevas páginas Acerca de, Términos y Privacidad, una página de inicio de sesión para aplicaciones que usan una cuenta de Primal, y logotipos e iconos renovados.
 
-- Las notas y respuestas ahora se publican de forma optimista, por lo que aparecen de inmediato mientras los relays las confirman.
-- Se rediseñó el manejo de zaps, el recuento de respuestas y la cola de eventos.
-- Correcciones en los clics de notificaciones, la visualización de notas cortas, el renderizado de imágenes en Markdown, las imágenes rotas y la recarga en modo incógnito.
-- Se actualizó el sanitizador DOMPurify.
+El proyecto original no publica notas de versión; la lista completa de commits está en https://github.com/PrimalHQ/primal-web-app/compare/c96ee211...76562cb7`,
+    de_DE: `Primal auf 3.0.133 aktualisiert.
 
-El proyecto original no publica notas de versión; la lista completa de commits está en https://github.com/PrimalHQ/primal-web-app/compare/415952ea...c96ee211
+- Links und Einbettungen in Notizen, Nachrichten, Profilen und Live-Chats öffnen jetzt nur noch Webadressen, und Zap-Nachrichten werden vor der Anzeige bereinigt.
+- Ein fehlerhaftes Ereignis bringt den Feed nicht mehr zum Absturz.
+- Fehlerhaftes Ausweichverhalten bei Zaps behoben.
+- Neue Seiten „Über“, „Nutzungsbedingungen“ und „Datenschutz“, eine Anmeldeseite für Apps, die sich mit einem Primal-Konto anmelden, sowie überarbeitete Logos und Symbole.
 
-Mejoras en el paquete de StartOS.`,
-    de_DE: `Primal auf 3.0.122 aktualisiert.
+Upstream veröffentlicht keine Release Notes; die vollständige Commit-Liste steht unter https://github.com/PrimalHQ/primal-web-app/compare/c96ee211...76562cb7`,
+    pl_PL: `Zaktualizowano Primal do wersji 3.0.133.
 
-- Notizen und Antworten werden jetzt optimistisch veröffentlicht und erscheinen sofort, während die Relays sie bestätigen.
-- Überarbeitete Zap-Verarbeitung, Antwortzählung und Ereigniswarteschlange.
-- Korrekturen bei Benachrichtigungsklicks, der Anzeige kurzer Notizen, dem Rendern von Markdown-Bildern, defekten Bildern und dem Neuladen im Inkognito-Modus.
-- DOMPurify-Sanitizer aktualisiert.
+- Linki i osadzenia w notatkach, wiadomościach, profilach i czatach na żywo otwierają teraz wyłącznie adresy internetowe, a wiadomości zapów są oczyszczane przed wyświetleniem.
+- Błędnie sformatowane zdarzenie nie psuje już kanału.
+- Naprawiono nieprawidłowe działanie awaryjne zapów.
+- Nowe strony „O nas”, „Warunki” i „Prywatność”, strona logowania dla aplikacji korzystających z konta Primal oraz odświeżone logotypy i ikony.
 
-Upstream veröffentlicht keine Release Notes; die vollständige Commit-Liste steht unter https://github.com/PrimalHQ/primal-web-app/compare/415952ea...c96ee211
+Projekt źródłowy nie publikuje informacji o wydaniu; pełna lista commitów znajduje się pod adresem https://github.com/PrimalHQ/primal-web-app/compare/c96ee211...76562cb7`,
+    fr_FR: `Primal mis à jour vers 3.0.133.
 
-Verbesserungen am StartOS-Paket.`,
-    pl_PL: `Zaktualizowano Primal do wersji 3.0.122.
+- Les liens et contenus intégrés dans les notes, messages, profils et chats en direct n'ouvrent désormais que des adresses web, et les messages des zaps sont nettoyés avant affichage.
+- Un événement mal formé ne casse plus le fil.
+- Correction du mécanisme de repli des zaps.
+- Nouvelles pages À propos, Conditions et Confidentialité, une page de connexion pour les applications utilisant un compte Primal, et logos et icônes rafraîchis.
 
-- Notatki i odpowiedzi są teraz publikowane optymistycznie, więc pojawiają się od razu, gdy przekaźniki je potwierdzają.
-- Przebudowana obsługa zapów, liczenie odpowiedzi i kolejka zdarzeń.
-- Poprawki klikania powiadomień, wyświetlania krótkich notatek, renderowania obrazów w Markdown, uszkodzonych obrazów i przeładowania w trybie incognito.
-- Zaktualizowano sanitizer DOMPurify.
-
-Projekt źródłowy nie publikuje informacji o wydaniu; pełna lista commitów znajduje się pod adresem https://github.com/PrimalHQ/primal-web-app/compare/415952ea...c96ee211
-
-Ulepszenia pakietu StartOS.`,
-    fr_FR: `Primal mis à jour vers 3.0.122.
-
-- Les notes et les réponses sont désormais publiées de manière optimiste : elles apparaissent immédiatement pendant que les relais les confirment.
-- Gestion des zaps, comptage des réponses et file d'attente des événements retravaillés.
-- Corrections des clics sur les notifications, de l'affichage des notes courtes, du rendu des images Markdown, des images cassées et du rechargement en navigation privée.
-- Assainisseur DOMPurify mis à jour.
-
-Le projet amont ne publie pas de notes de version ; la liste complète des commits est disponible sur https://github.com/PrimalHQ/primal-web-app/compare/415952ea...c96ee211
-
-Améliorations du paquet StartOS.`,
+Le projet amont ne publie pas de notes de version ; la liste complète des commits est disponible sur https://github.com/PrimalHQ/primal-web-app/compare/c96ee211...76562cb7`,
   },
   migrations: {
     up: async ({ effects }) => {},
