@@ -118,7 +118,8 @@ There is nothing to lose here and nothing a restore brings back. Your Nostr iden
 3. **Stripe is patched out**, so the Premium card-payment flow does not function here.
 4. **The build fails rather than shipping unpatched** if upstream moves the lines the patch targets.
 5. **No server-side state, no accounts, no actions.** Everything is your browser's.
-6. **No riscv64 build.** x86_64 and aarch64 only.
+6. **The OAuth consent page uses Primal's hosted account service.** It offers passkeys only in secure contexts on `primal.net` and its subdomains. The build leaves the Google and Apple client IDs unset.
+7. **No riscv64 build.** x86_64 and aarch64 only.
 
 ---
 
