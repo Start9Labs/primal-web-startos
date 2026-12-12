@@ -2,27 +2,24 @@
 
 Primal Web is built from the `primal-web-app/` git submodule (`https://github.com/PrimalHQ/primal-web-app.git`, branch `main`); the root `Dockerfile` runs `npm ci && npm run build` against the checked-out submodule. There is no `dockerTag` in the manifest — the image is built fresh from whatever commit the submodule points at.
 
-Upstream does **not** cut GitHub Releases, and the git tags lag far behind `main` (latest tag `v0.77.19` is ancient; current `main` is in the 3.x series). The de-facto version is the **commit-message subject** on `main` (e.g. `3.0.101`), which is what we mirror into the package's StartOS version.
+Upstream does not cut GitHub Releases, and its git tags lag behind `main`. The StartOS package mirrors the `version` in `package.json` at the pinned commit. The commit subject can omit the version.
 
 ## Determining the upstream version
 
-- **Primal Web app** ([PrimalHQ/primal-web-app](https://github.com/PrimalHQ/primal-web-app)) — read the latest commit subject on `main`:
+From the package root, check out the candidate and read its version from that exact commit:
 
-  ```bash
-  gh api repos/PrimalHQ/primal-web-app/branches/main \
-    --jq '.commit.commit.message' | head -1
-  ```
-
-  Pin lives in the `primal-web-app/` git submodule (the recorded commit SHA in the superproject tree).
+```bash
+git submodule update --init --remote --checkout -- primal-web-app &&
+  git -C primal-web-app show HEAD:package.json | jq -er '.version'
+```
 
 ## Applying the bump
 
-- **Primal Web app** — fast-forward the submodule to upstream `main` HEAD and stage the new pointer:
+Stage the checked-out commit's submodule pointer without fetching `main` again:
 
-  ```bash
-  cd primal-web-app && git fetch origin && git checkout origin/main
-  cd .. && git add primal-web-app
-  ```
+```bash
+git add primal-web-app
+```
 
 ## Temporary Stripe.js patch
 
