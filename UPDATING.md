@@ -2,15 +2,15 @@
 
 Primal Web is built from the `primal-web-app/` git submodule (`https://github.com/PrimalHQ/primal-web-app.git`, branch `main`); the root `Dockerfile` runs `npm ci && npm run build` against the checked-out submodule. There is no `dockerTag` in the manifest — the image is built fresh from whatever commit the submodule points at.
 
-Upstream does **not** cut GitHub Releases, and the git tags lag far behind `main` (latest tag `v0.77.19` is ancient; current `main` is in the 3.x series). The de-facto version is the **commit-message subject** on `main` (e.g. `3.0.101`), which is what we mirror into the package's StartOS version.
+Upstream does **not** cut GitHub Releases, and the git tags lag far behind `main` (latest tag `v0.77.19` is ancient; current `main` is in the 3.x series). The de-facto version is the `version` field of `package.json` on `main` (e.g. `3.0.134`), which is what we mirror into the package's StartOS version. Release commits usually carry that version as their subject, but fixes can land after the version bump under a plain subject.
 
 ## Determining the upstream version
 
-- **Primal Web app** ([PrimalHQ/primal-web-app](https://github.com/PrimalHQ/primal-web-app)) — read the latest commit subject on `main`:
+- **Primal Web app** ([PrimalHQ/primal-web-app](https://github.com/PrimalHQ/primal-web-app)) — read `package.json`'s `version` on `main`:
 
   ```bash
-  gh api repos/PrimalHQ/primal-web-app/branches/main \
-    --jq '.commit.commit.message' | head -1
+  gh api 'repos/PrimalHQ/primal-web-app/contents/package.json?ref=main' \
+    --jq '.content' | base64 -d | jq -r .version
   ```
 
   Pin lives in the `primal-web-app/` git submodule (the recorded commit SHA in the superproject tree).
